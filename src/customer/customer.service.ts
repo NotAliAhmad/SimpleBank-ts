@@ -1,17 +1,12 @@
-import { PrismaService } from "src/lib/prisma.service";
 import { Injectable } from '@nestjs/common';
-import { Customer, Prisma } from '../generated/prisma/client';
-
+import { CustomerRepository } from './customer.repository';
+import { CreateCustomerDto } from './create-customer.dto';
 
 @Injectable()
 export class CustomersService {
-    constructor(private prisma: PrismaService) {}
+  constructor(private readonly customerRepository: CustomerRepository) {}
 
-    async customer(customerWhereUniqueInput: Prisma.CustomerWhereUniqueInput,
-    ): Promise <Customer | null>{
-        return this.prisma.customer.findUnique({
-            where: customerWhereUniqueInput,
-        });
-    }
-
+  async createCustomer(customer: CreateCustomerDto) {
+    return this.customerRepository.createCustomer(customer);
+  }
 }

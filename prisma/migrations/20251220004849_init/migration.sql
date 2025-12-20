@@ -6,7 +6,7 @@ CREATE TYPE "accountStatus" AS ENUM ('ACTIVE', 'CLOSED', 'SUSPENDED', 'PENDING')
 
 -- CreateTable
 CREATE TABLE "Customer" (
-    "id" SERIAL NOT NULL,
+    "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "username" TEXT NOT NULL,
     "password" TEXT NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE "Customer" (
 -- CreateTable
 CREATE TABLE "Account" (
     "id" TEXT NOT NULL,
-    "userId" INTEGER NOT NULL,
+    "userId" TEXT NOT NULL,
     "balance" DOUBLE PRECISION NOT NULL DEFAULT 0.0,
     "currency" TEXT NOT NULL DEFAULT 'USD',
     "accountType" TEXT NOT NULL DEFAULT 'checking',
