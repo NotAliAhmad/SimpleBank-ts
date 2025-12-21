@@ -1,17 +1,17 @@
-import { PrismaService } from 'src/lib/prisma.service';
 import { Injectable } from '@nestjs/common';
-import { Customer, Prisma } from '../generated/prisma/client';
+import { PrismaService } from 'src/lib/prisma.service';
+import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
 export class CustomerRepository {
   constructor(private prisma: PrismaService) {}
 
-  createCustomer(data: Prisma.CustomerCreateInput) {
-    return this.prisma.customer.create({ data });
+  createCustomer(customerData: Prisma.CustomerCreateInput) {
+    return this.prisma.customer.create({ data: customerData });
   }
 
-  getFirstCustomer(where: Prisma.CustomerWhereInput) {
-    return this.prisma.customer.findFirst({ where });
+  getFirstCustomer(filter: Prisma.CustomerWhereUniqueInput) {
+    return this.prisma.customer.findUnique({ where: filter });
   }
 
   getCustomers() {
@@ -22,7 +22,10 @@ export class CustomerRepository {
   }
 
   updateCustomer(id: string, data: Prisma.CustomerUpdateInput) {
-    return this.prisma.customer.update({ where: { id }, data });
+    return this.prisma.customer.update({
+      where: { id },
+      data,
+    });
   }
 
   deleteCustomer(id: string) {

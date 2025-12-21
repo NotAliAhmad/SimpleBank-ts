@@ -32,7 +32,7 @@ model Customer {
   id        String    @id @default(uuid())
   email     String    @unique
   username  String    @unique
-  password  String    @unique
+  password  String    
   createdAt DateTime  @default(now())
   updatedAt DateTime  @default(now())
   accounts  Account[]
