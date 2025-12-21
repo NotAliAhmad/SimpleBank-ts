@@ -1,10 +1,15 @@
-import { IsNotEmpty, IsString, Length, MaxLength, MinLength } from "class-validator";
+import {
+  IsNotEmpty,
+  IsString,
+  Length,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
 
 export class CreateCustomerDto {
-
   @IsString()
   @IsNotEmpty()
-  @Length(2, 50)  
+  @Length(2, 50)
   email: string;
 
   @IsString()

@@ -1,16 +1,16 @@
 import { ConflictException, Injectable } from '@nestjs/common';
-import { CustomerRepository } from './customer.repository';
+import { CustomersRepository } from './customer.repository';
 import { CreateCustomerDto } from './dto/create-customer.dto';
 import { UpdateCustomerDto } from './dto/update-customer.dto';
 
 @Injectable()
 export class CustomersService {
-  constructor(private readonly customerRepository: CustomerRepository) {}
+  constructor(private readonly customerRepository: CustomersRepository) {}
 
   async createCustomer(customer: CreateCustomerDto) {
-    const existingCustomer = await this.findByEmail(customer.email)
-    if(existingCustomer){
-      throw new ConflictException("email already exists")
+    const existingCustomer = await this.findByEmail(customer.email);
+    if (existingCustomer) {
+      throw new ConflictException('email already exists');
     }
 
     return this.customerRepository.createCustomer({
@@ -40,7 +40,7 @@ export class CustomersService {
     return this.customerRepository.deleteCustomer(id);
   }
 
-  async findByEmail(email:string){
-    return this.customerRepository.getFirstCustomer({email})
+  async findByEmail(email: string) {
+    return this.customerRepository.getFirstCustomer({ email });
   }
 }

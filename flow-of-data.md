@@ -153,7 +153,7 @@ It groups together:
 
 ** providers create things
 ** exports share things
-** imports consume shared things
+\*\* imports consume shared things
 
 Notes:
 One domain / feature = one module
@@ -163,5 +163,5 @@ Examples:
 CustomersModule, AuthModule, OrdersModule, PaymentsModule
 
 If you’d explain it as:
-  “This part of the app handles X”
+“This part of the app handles X”
 That’s a module.
