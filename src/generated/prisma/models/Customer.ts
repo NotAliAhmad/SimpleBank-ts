@@ -211,16 +211,16 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<
   {
     id?: string;
     email?: string;
-    username?: string;
     AND?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[];
     OR?: Prisma.CustomerWhereInput[];
     NOT?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[];
+    username?: Prisma.StringFilter<'Customer'> | string;
     password?: Prisma.StringFilter<'Customer'> | string;
     createdAt?: Prisma.DateTimeFilter<'Customer'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Customer'> | Date | string;
     accounts?: Prisma.AccountListRelationFilter;
   },
-  'id' | 'email' | 'username'
+  'id' | 'email'
 >;
 
 export type CustomerOrderByWithAggregationInput = {
