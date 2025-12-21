@@ -5,9 +5,9 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
-  moduleFormat    = "cjs"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
@@ -32,7 +32,7 @@ model Customer {
   id        String    @id @default(uuid())
   email     String    @unique
   username  String    @unique
-  password  String    
+  password  String
   createdAt DateTime  @default(now())
   updatedAt DateTime  @default(now())
   accounts  Account[]
@@ -40,12 +40,12 @@ model Customer {
 
 model Account {
   id          String   @id @default(uuid())
-  userId      String
+  customerId  String
   balance     Float    @default(0.0)
   currency    String   @default("USD")
   accountType String   @default("checking")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @default(now())
   isActive    Boolean  @default(true)
-  customer    Customer @relation(fields: [userId], references: [id])
+  customer    Customer @relation(fields: [customerId], references: [id])
 }

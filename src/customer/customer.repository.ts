@@ -3,7 +3,7 @@ import { PrismaService } from 'src/lib/prisma.service';
 import { Prisma } from '../generated/prisma/client';
 
 @Injectable()
-export class CustomerRepository {
+export class CustomersRepository {
   constructor(private prisma: PrismaService) {}
 
   createCustomer(customerData: Prisma.CustomerCreateInput) {

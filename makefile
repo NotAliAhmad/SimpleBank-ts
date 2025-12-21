@@ -8,7 +8,7 @@ pretty:
 # PRISMA
 
 # Format the Prisma schema files
-format:
+format-prisma:
 	npx prisma format
 # Generate prisma schema
 generate:
