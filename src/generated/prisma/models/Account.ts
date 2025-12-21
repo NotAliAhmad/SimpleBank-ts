@@ -27,18 +27,16 @@ export type AggregateAccount = {
 }
 
 export type AccountAvgAggregateOutputType = {
-  userId: number | null
   balance: number | null
 }
 
 export type AccountSumAggregateOutputType = {
-  userId: number | null
   balance: number | null
 }
 
 export type AccountMinAggregateOutputType = {
   id: string | null
-  userId: number | null
+  userId: string | null
   balance: number | null
   currency: string | null
   accountType: string | null
@@ -49,7 +47,7 @@ export type AccountMinAggregateOutputType = {
 
 export type AccountMaxAggregateOutputType = {
   id: string | null
-  userId: number | null
+  userId: string | null
   balance: number | null
   currency: string | null
   accountType: string | null
@@ -72,12 +70,10 @@ export type AccountCountAggregateOutputType = {
 
 
 export type AccountAvgAggregateInputType = {
-  userId?: true
   balance?: true
 }
 
 export type AccountSumAggregateInputType = {
-  userId?: true
   balance?: true
 }
 
@@ -203,7 +199,7 @@ export type AccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 
 export type AccountGroupByOutputType = {
   id: string
-  userId: number
+  userId: string
   balance: number
   currency: string
   accountType: string
@@ -237,7 +233,7 @@ export type AccountWhereInput = {
   OR?: Prisma.AccountWhereInput[]
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   id?: Prisma.StringFilter<"Account"> | string
-  userId?: Prisma.IntFilter<"Account"> | number
+  userId?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.FloatFilter<"Account"> | number
   currency?: Prisma.StringFilter<"Account"> | string
   accountType?: Prisma.StringFilter<"Account"> | string
@@ -264,7 +260,7 @@ export type AccountWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   OR?: Prisma.AccountWhereInput[]
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
-  userId?: Prisma.IntFilter<"Account"> | number
+  userId?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.FloatFilter<"Account"> | number
   currency?: Prisma.StringFilter<"Account"> | string
   accountType?: Prisma.StringFilter<"Account"> | string
@@ -295,7 +291,7 @@ export type AccountScalarWhereWithAggregatesInput = {
   OR?: Prisma.AccountScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AccountScalarWhereWithAggregatesInput | Prisma.AccountScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Account"> | string
-  userId?: Prisma.IntWithAggregatesFilter<"Account"> | number
+  userId?: Prisma.StringWithAggregatesFilter<"Account"> | string
   balance?: Prisma.FloatWithAggregatesFilter<"Account"> | number
   currency?: Prisma.StringWithAggregatesFilter<"Account"> | string
   accountType?: Prisma.StringWithAggregatesFilter<"Account"> | string
@@ -317,7 +313,7 @@ export type AccountCreateInput = {
 
 export type AccountUncheckedCreateInput = {
   id?: string
-  userId: number
+  userId: string
   balance?: number
   currency?: string
   accountType?: string
@@ -339,7 +335,7 @@ export type AccountUpdateInput = {
 
 export type AccountUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.FloatFieldUpdateOperationsInput | number
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -350,7 +346,7 @@ export type AccountUncheckedUpdateInput = {
 
 export type AccountCreateManyInput = {
   id?: string
-  userId: number
+  userId: string
   balance?: number
   currency?: string
   accountType?: string
@@ -371,7 +367,7 @@ export type AccountUpdateManyMutationInput = {
 
 export type AccountUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.FloatFieldUpdateOperationsInput | number
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   accountType?: Prisma.StringFieldUpdateOperationsInput | string
@@ -402,7 +398,6 @@ export type AccountCountOrderByAggregateInput = {
 }
 
 export type AccountAvgOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
   balance?: Prisma.SortOrder
 }
 
@@ -429,7 +424,6 @@ export type AccountMinOrderByAggregateInput = {
 }
 
 export type AccountSumOrderByAggregateInput = {
-  userId?: Prisma.SortOrder
   balance?: Prisma.SortOrder
 }
 
@@ -538,7 +532,7 @@ export type AccountScalarWhereInput = {
   OR?: Prisma.AccountScalarWhereInput[]
   NOT?: Prisma.AccountScalarWhereInput | Prisma.AccountScalarWhereInput[]
   id?: Prisma.StringFilter<"Account"> | string
-  userId?: Prisma.IntFilter<"Account"> | number
+  userId?: Prisma.StringFilter<"Account"> | string
   balance?: Prisma.FloatFilter<"Account"> | number
   currency?: Prisma.StringFilter<"Account"> | string
   accountType?: Prisma.StringFilter<"Account"> | string
@@ -654,7 +648,7 @@ export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    userId: number
+    userId: string
     balance: number
     currency: string
     accountType: string
@@ -1086,7 +1080,7 @@ export interface Prisma__AccountClient<T, Null = never, ExtArgs extends runtime.
  */
 export interface AccountFieldRefs {
   readonly id: Prisma.FieldRef<"Account", 'String'>
-  readonly userId: Prisma.FieldRef<"Account", 'Int'>
+  readonly userId: Prisma.FieldRef<"Account", 'String'>
   readonly balance: Prisma.FieldRef<"Account", 'Float'>
   readonly currency: Prisma.FieldRef<"Account", 'String'>
   readonly accountType: Prisma.FieldRef<"Account", 'String'>

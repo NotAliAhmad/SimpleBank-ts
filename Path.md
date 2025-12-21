@@ -142,22 +142,27 @@ npm install -D @types/bcryptjs @types/passport-jwt prisma
 ### **Step 3: Setup Prisma**
 
 1. **Initialize Prisma**
+
    ```bash
    npx prisma init
    ```
+
    This creates:
    - `prisma/schema.prisma` - Database schema file
    - `.env` - Environment variables file
 
 2. **Configure Database Connection**
    Edit `.env` file:
+
    ```env
    DATABASE_URL="postgresql://username:password@localhost:5432/simplebank?schema=public"
    ```
+
    Replace `username` and `password` with your PostgreSQL credentials.
 
 3. **Define Database Schema**
    Edit `prisma/schema.prisma`:
+
    ```prisma
    generator client {
      provider = "prisma-client-js"
@@ -213,6 +218,7 @@ npm install -D @types/bcryptjs @types/passport-jwt prisma
    ```
 
 4. **Create Database and Run Migrations**
+
    ```bash
    # Generate Prisma Client
    npx prisma generate
@@ -227,12 +233,16 @@ npm install -D @types/bcryptjs @types/passport-jwt prisma
 ### **Step 4: Create Prisma Service**
 
 Create `src/prisma/prisma.service.ts`:
+
 ```typescript
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+export class PrismaService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   async onModuleInit() {
     await this.$connect();
   }
@@ -244,6 +254,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
 ```
 
 Create `src/prisma/prisma.module.ts`:
+
 ```typescript
 import { Module } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
@@ -258,18 +269,20 @@ export class PrismaModule {}
 ### **Step 5: Understanding NestJS Modules**
 
 A **Module** is a class annotated with `@Module()` decorator. It organizes related code:
+
 - `providers`: Services that can be injected (dependency injection)
 - `controllers`: Controllers that handle routes
 - `imports`: Other modules this module depends on
 - `exports`: What this module makes available to other modules
 
 Example module structure:
+
 ```typescript
 @Module({
-  imports: [PrismaModule],           // Import PrismaModule to use PrismaService
+  imports: [PrismaModule], // Import PrismaModule to use PrismaService
   controllers: [AccountsController], // Register controller
   providers: [AccountsService, AccountsRepository], // Register service and repository
-  exports: [AccountsService],        // Export service so other modules can use it
+  exports: [AccountsService], // Export service so other modules can use it
 })
 export class AccountsModule {}
 ```
@@ -277,11 +290,13 @@ export class AccountsModule {}
 ### **Step 6: Implementing the Repository Pattern**
 
 **What is the Repository Pattern?**
+
 - It's a design pattern that abstracts database operations
 - Provides a simple interface for data access
 - Makes it easy to swap databases or test without a real database
 
 **Example Repository** (`accounts.repository.ts`):
+
 ```typescript
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
@@ -310,6 +325,7 @@ export class AccountsRepository {
 ```
 
 **Key Points:**
+
 - Repository methods are simple CRUD operations
 - No business logic here
 - Uses Prisma types for type safety
@@ -318,8 +334,13 @@ export class AccountsRepository {
 ### **Step 7: Implementing the Service Layer**
 
 **Example Service** (`accounts.service.ts`):
+
 ```typescript
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { AccountsRepository } from './accounts.repository';
 import { CreateAccountDto } from './dto/create-account.dto';
 
@@ -342,7 +363,7 @@ export class AccountsService {
 
   async getAccountBalance(accountId: string, userId: string) {
     const account = await this.accountsRepository.findById(accountId);
-    
+
     if (!account) {
       throw new NotFoundException('Account not found');
     }
@@ -358,6 +379,7 @@ export class AccountsService {
 ```
 
 **Key Points:**
+
 - Contains all business logic
 - Uses repository for database operations
 - Throws appropriate exceptions
@@ -366,6 +388,7 @@ export class AccountsService {
 ### **Step 8: Implementing the Controller Layer**
 
 **Example Controller** (`accounts.controller.ts`):
+
 ```typescript
 import { Controller, Get, Post, Body, Param, UseGuards } from '@nestjs/common';
 import { AccountsService } from './accounts.service';
@@ -397,6 +420,7 @@ export class AccountsController {
 ```
 
 **Key Points:**
+
 - Handles HTTP requests/responses
 - Uses DTOs for validation
 - Uses guards for authentication
@@ -408,8 +432,15 @@ export class AccountsController {
 DTOs define the shape of data coming in/out of your API.
 
 **Example DTO** (`dto/create-account.dto.ts`):
+
 ```typescript
-import { IsNotEmpty, IsNumber, IsOptional, IsString, Min } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
 export class CreateAccountDto {
   @IsNumber()
@@ -424,11 +455,13 @@ export class CreateAccountDto {
 ```
 
 **Key Points:**
+
 - Uses `class-validator` decorators for validation
 - NestJS automatically validates DTOs if you enable validation globally
 - Provides type safety
 
 **Enable Validation in `main.ts`:**
+
 ```typescript
 import { ValidationPipe } from '@nestjs/common';
 
@@ -440,6 +473,7 @@ app.useGlobalPipes(new ValidationPipe());
 For money transfers, you MUST use database transactions to ensure data consistency.
 
 **Example in Service:**
+
 ```typescript
 async transferMoney(fromAccountId: string, toAccountId: string, amount: number) {
   // Use Prisma transaction
@@ -485,6 +519,7 @@ async transferMoney(fromAccountId: string, toAccountId: string, amount: number) 
 ```
 
 **Key Points:**
+
 - `$transaction` ensures all operations succeed or all fail
 - Critical for financial operations
 - Prevents race conditions
@@ -492,6 +527,7 @@ async transferMoney(fromAccountId: string, toAccountId: string, amount: number) 
 ### **Step 11: Authentication Setup**
 
 1. **Create JWT Strategy** (`auth/strategies/jwt.strategy.ts`):
+
 ```typescript
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
@@ -513,6 +549,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 ```
 
 2. **Create Auth Guard** (`auth/guards/jwt-auth.guard.ts`):
+
 ```typescript
 import { Injectable } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
@@ -522,6 +559,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {}
 ```
 
 3. **Create GetUser Decorator** (`auth/decorators/get-user.decorator.ts`):
+
 ```typescript
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
 
@@ -536,6 +574,7 @@ export const GetUser = createParamDecorator(
 ### **Step 12: Testing with Jest**
 
 **Example Test** (`accounts.service.spec.ts`):
+
 ```typescript
 import { Test, TestingModule } from '@nestjs/testing';
 import { AccountsService } from './accounts.service';
@@ -570,7 +609,12 @@ describe('AccountsService', () => {
   it('should create an account', async () => {
     const userId = 'user-123';
     const createDto = { initialBalance: 100, currency: 'USD' };
-    const expectedAccount = { id: 'acc-123', userId, balance: 100, currency: 'USD' };
+    const expectedAccount = {
+      id: 'acc-123',
+      userId,
+      balance: 100,
+      currency: 'USD',
+    };
 
     mockRepository.create.mockResolvedValue(expectedAccount);
 
@@ -587,6 +631,7 @@ describe('AccountsService', () => {
 ```
 
 **Run Tests:**
+
 ```bash
 npm test                    # Run all tests
 npm test -- --watch        # Watch mode
@@ -598,21 +643,25 @@ npm test -- accounts       # Run specific test file
 ### **1. User Management (Auth Module)**
 
 **Repository Methods:**
+
 - `create(userData)` - Create new user
 - `findByUsername(username)` - Find user by username
 - `findByEmail(email)` - Find user by email
 - `findById(id)` - Find user by ID
 
 **Service Methods:**
+
 - `register(registerDto)` - Hash password, create user
 - `validateUser(username, password)` - Validate credentials
 - `login(user)` - Generate JWT token
 
 **Controller Routes:**
+
 - `POST /auth/register` - Register new user
 - `POST /auth/login` - Login and get JWT token
 
 **Key Implementation Details:**
+
 - Use `bcryptjs` to hash passwords: `bcrypt.hash(password, 10)`
 - Use `bcrypt.compare(password, hash)` to verify passwords
 - Use `@nestjs/jwt` to generate tokens
@@ -621,17 +670,20 @@ npm test -- accounts       # Run specific test file
 ### **2. Account Management (Accounts Module)**
 
 **Repository Methods:**
+
 - `create(accountData)` - Create account
 - `findById(id)` - Find account by ID
 - `findByUserId(userId)` - Find all user's accounts
 - `update(id, data)` - Update account
 
 **Service Methods:**
+
 - `createAccount(userId, createAccountDto)` - Create new account
 - `getAccountBalance(accountId, userId)` - Get balance (with authorization check)
 - `listUserAccounts(userId)` - List all user's accounts
 
 **Controller Routes:**
+
 - `POST /accounts` - Create account (protected)
 - `GET /accounts` - List user's accounts (protected)
 - `GET /accounts/:id/balance` - Get account balance (protected)
@@ -639,24 +691,28 @@ npm test -- accounts       # Run specific test file
 ### **3. Transactions (Transactions Module)**
 
 **Repository Methods:**
+
 - `create(transactionData)` - Create transaction
 - `findById(id)` - Find transaction by ID
 - `findByAccountId(accountId)` - Find all transactions for account
 - `createEntry(entryData)` - Create entry (for double-entry bookkeeping)
 
 **Service Methods:**
+
 - `transferMoney(fromAccountId, toAccountId, amount, userId)` - Transfer money
 - `deposit(accountId, amount, userId)` - Deposit money
 - `withdraw(accountId, amount, userId)` - Withdraw money
 - `getTransactionHistory(accountId, userId)` - Get transaction history
 
 **Controller Routes:**
+
 - `POST /transactions/transfer` - Transfer money (protected)
 - `POST /transactions/deposit` - Deposit money (protected)
 - `POST /transactions/withdraw` - Withdraw money (protected)
 - `GET /transactions/:accountId` - Get transaction history (protected)
 
 **Critical Implementation:**
+
 - ALWAYS use database transactions (`$transaction`) for money operations
 - Validate sufficient balance before transfers/withdrawals
 - Implement double-entry bookkeeping (debit/credit entries)
@@ -675,6 +731,7 @@ npm test -- accounts       # Run specific test file
 ## **Environment Variables**
 
 Create `.env` file (and `.env.example`):
+
 ```env
 # Database
 DATABASE_URL="postgresql://username:password@localhost:5432/simplebank?schema=public"
