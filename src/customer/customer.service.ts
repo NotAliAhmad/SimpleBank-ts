@@ -8,9 +8,17 @@ export class CustomersService {
   constructor(private readonly customerRepository: CustomersRepository) {}
 
   async createCustomer(customer: CreateCustomerDto) {
-    const existingCustomer = await this.findByEmail(customer.email);
-    if (existingCustomer) {
+    // check to see if customers already exists
+    const existingCustomerData = await this.customerRepository.getCustomer({
+      OR: [{ username: customer.username }, { email: customer.email }],
+    });
+
+    if (existingCustomerData?.email === customer.email) {
       throw new ConflictException('email already exists');
+    }
+
+    if (existingCustomerData?.username === customer.username) {
+      throw new ConflictException('username already exists');
     }
 
     return this.customerRepository.createCustomer({

@@ -14,6 +14,10 @@ export class CustomersRepository {
     return this.prisma.customer.findUnique({ where: filter });
   }
 
+  getCustomer(where: Prisma.CustomerWhereInput) {
+    return this.prisma.customer.findFirst({ where });
+  }
+
   getCustomers() {
     return this.prisma.customer.findMany({
       // select returns only results that have id and email populated

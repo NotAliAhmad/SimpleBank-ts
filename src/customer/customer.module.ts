@@ -7,6 +7,6 @@ import { CustomersController } from './customer.controller';
   controllers: [CustomersController],
   providers: [CustomersService, CustomersRepository],
   // export these so other files can use it
-  exports:[CustomersRepository, CustomersService]
+  exports: [CustomersRepository, CustomersService],
 })
 export class CustomersModule {}

@@ -10,6 +10,6 @@ import { CustomersRepository } from 'src/customer/customer.repository';
   providers: [AccountService, AccountRepository],
   // importing the module allows me to use what the module exports so in this case
   // its the customers service and customers repository
-  imports: [CustomersModule]
+  imports: [CustomersModule],
 })
 export class AccountModule {}
